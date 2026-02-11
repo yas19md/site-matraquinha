@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Conheça o Matraquinha</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        header {
+            background: #f3c86a;
+            color: white;
+            padding: 20px;
+        }
+
+        .logo {
+            width: 100px;
+        }
+
+        .video {
+            padding: 20px;
+        }
+
+        .video video {
+            width: 90%;
+            max-width: 600px;
+            margin: 20px;
+        }
+
+        .login-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: 30px auto;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .info {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        .downloads {
+            margin: 20px;
+        }
+
+        .downloads a {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px;
+            background: #2196F3;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="Captura.png" alt="Logo Matraquinha" class="logo">
+    <h1>Conheça o Matraquinha</h1>
+</header>
+
+<section class="video">
+    <h2>Conheça o Matraquinha em vídeo</h2>
+    <video controls>
+        <source src="Matraquinha.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo.
+    </video>
+</section>
+
+<section class="login-form">
+    <h2>Cadastro</h2>
+    <form id="formCadastro">
+        <label>
+            Nome:<br>
+            <input type="text" id="nome" placeholder="Digite seu nome" required>
+        </label>
+        <br><br>
+        <label>
+            E-mail:<br>
+            <input type="email" id="email" placeholder="Digite seu e-mail" required>
+        </label>
+        <br><br>
+        <label>
+            Senha:<br>
+            <input type="password" id="senha" placeholder="Digite sua senha" required>
+        </label>
+        <br><br>
+        <button type="submit">Enviar</button>
+    </form>
+</section>
+
+<section class="info">
+    <div class="card">
+        <h3>Quem criou o Matraquinha?</h3>
+        <a href="https://www.canalautismo.com.br/noticia/matraquinha-recebe-investimento-no-shark-tank/#google_vignette" target="_blank">Canal</a>
+    </div>
+
+    <div class="card">
+        <h3>Como o app funciona?</h3>
+        <a href="https://guiaderodas.com/matraquinha-o-aplicativo-que-ajuda-na-comunicacao-de-criancas-com-autismo/" target="_blank">Guiaderodas</a>
+    </div>
+
+    <div class="card">
+        <h3>Por que ele foi criado?</h3>
+        <a href="https://revistapegn.globo.com/startups/noticia/2024/04/familia-cria-aplicativo-para-ajudar-na-comunicacao-de-criancas-com-autismo.ghtml" target="_blank">PequenasEmpresas</a>
+    </div>
+</section>
+
+<section class="downloads">
+    <a href="https://play.google.com/store/apps/details?id=com.phonegap.matraquinha&hl=pt_BR" target="_blank">Google Play</a>
+    <a href="https://apps.apple.com/br/app/matraquinha-autismo/id1423586611" target="_blank">App Store</a>
+</section>
+
+<script>
+    const form = document.getElementById("formCadastro");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault(); // impede recarregar a página
+
+        const nome = document.getElementById("nome").value;
+        const email = document.getElementById("email").value;
+        const senha = document.getElementById("senha").value;
+
+        console.log("Nome:", nome);
+        console.log("E-mail:", email);
+        console.log("Senha:", senha);
+
+        alert("Cadastro realizado! Verifique o console (F12) para os dados.");
+        form.reset(); // limpa o formulário
+    });
+</script>
+
+</body>
+</html>
